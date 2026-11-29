@@ -1151,6 +1151,57 @@
         });
         renderCardDesign();
     };
+    // --------- DOWNLOAD CARD AS JPG ---------
+window.downloadJpg = async function () {
+    const card = document.getElementById('idCard');
+    if (!card) { showToast('Card not found', 'error'); return; }
+
+    if (typeof html2canvas === 'undefined') {
+        showToast('html2canvas not loaded — check your internet/CDN', 'error');
+        return;
+    }
+
+    const btn = document.querySelector('.btn-secondary');
+    const oldText = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = 'Generating JPG...'; }
+
+    // On screens < 640px the card has transform: scale(.9).
+    // Remove it so the capture is full-size and crisp.
+    const prevTransform = card.style.transform;
+    card.style.transform = 'none';
+
+    try {
+        const canvas = await html2canvas(card, {
+            scale: 3,               // high resolution (350x550 -> 1050x1650)
+            useCORS: true,          // needed for photos / signatures from other domains
+            allowTaint: false,
+            backgroundColor: '#ffffff',
+            logging: false
+        });
+
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.95);
+
+        const safeName = (inputs.name.value || 'student')
+            .trim().replace(/[^\w\-]+/g, '_');
+        const safeId = (inputs.studentId.value || '').trim().replace(/[^\w\-]+/g, '');
+        const fileName = 'ID_Card_' + safeName + (safeId ? '_' + safeId : '') + '.jpg';
+
+        const link = document.createElement('a');
+        link.download = fileName;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        showToast('ID card downloaded!', 'success');
+    } catch (err) {
+        console.error('JPG download failed:', err);
+        showToast('Download failed: ' + (err.message || err), 'error');
+    } finally {
+        card.style.transform = prevTransform;
+        if (btn) { btn.disabled = false; btn.textContent = oldText; }
+    }
+};
 
     // --------- FETCH STUDENT BUTTON ---------
     document.getElementById('fetchBtn').addEventListener('click', async () => {
