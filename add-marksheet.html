@@ -8,11 +8,20 @@
 
 <style>
 
+*{
+box-sizing:border-box;
+}
+
+html{
+-webkit-text-size-adjust:100%;
+}
+
 body{
 font-family:Arial,sans-serif;
 background:#f5f5f5;
 margin:0;
 padding:15px;
+overflow-x:hidden;
 }
 
 .card{
@@ -38,12 +47,27 @@ gap:5px;
 margin-bottom:10px;
 }
 
+.subject-row > *{
+min-width:0;
+}
+
 input{
 width:100%;
 padding:10px;
 border:1px solid #ccc;
 border-radius:6px;
 box-sizing:border-box;
+font-size:16px;
+}
+
+#semesterInput{
+width:100%;
+padding:10px;
+margin-top:8px;
+border:1px solid #ccc;
+border-radius:6px;
+font-size:16px;
+background:#fff;
 }
 
 button{
@@ -55,6 +79,8 @@ border:none;
 border-radius:8px;
 font-size:16px;
 font-weight:bold;
+cursor:pointer;
+-webkit-tap-highlight-color:transparent;
 }
 
 .summary{
@@ -62,6 +88,7 @@ font-size:16px;
 font-weight:bold;
 line-height:30px;
 }
+
 .sidebar{
 position:fixed;
 left:0;
@@ -96,11 +123,102 @@ margin-left:235px;
 padding:15px;
 }
 
+/* Mobile menu button - hidden on desktop */
+.menu-toggle{
+display:none;
+width:100%;
+padding:12px;
+margin-bottom:12px;
+background:#1976d2;
+color:#fff;
+border:none;
+border-radius:8px;
+font-size:16px;
+font-weight:bold;
+text-align:left;
+}
+
+/* ================= MOBILE RESPONSIVE ================= */
+@media (max-width:768px){
+
+  body{
+    padding:10px;
+  }
+
+  .menu-toggle{
+    display:block;
+  }
+
+  .sidebar{
+    position:static;
+    width:100%;
+    height:auto;
+    padding:10px 0;
+    border-radius:10px;
+    margin-bottom:12px;
+    display:none;
+  }
+
+  .sidebar.open{
+    display:block;
+  }
+
+  .sidebar h3{
+    margin:6px 0 12px;
+    font-size:18px;
+  }
+
+  .sidebar a{
+    padding:12px 16px;
+  }
+
+  .main-content{
+    margin-left:0;
+    padding:0;
+  }
+
+  .card{
+    padding:12px;
+  }
+
+  .subject-row{
+    gap:4px;
+  }
+
+  input{
+    padding:9px 8px;
+  }
+
+  .summary{
+    line-height:28px;
+  }
+
+}
+
+@media (max-width:360px){
+
+  .subject-row{
+    grid-template-columns:1.6fr 1fr 1fr;
+    gap:3px;
+  }
+
+  input{
+    padding:8px 6px;
+    font-size:15px;
+  }
+
+}
+
 </style>
 </head>
 
 <body>
-    <div class="sidebar">
+
+<button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">
+☰ Marksheet Menu
+</button>
+
+<div class="sidebar">
 
 <h3>Marksheet Menu</h3>
 
@@ -142,13 +260,6 @@ Loading...
 <select id="semesterInput">
    <option value="">Select Semester</option>
 </select>
-style="
-width:100%;
-padding:10px;
-margin-top:8px;
-border:1px solid #ccc;
-border-radius:6px;
-">
 
 </div>
 
